@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Contested Skies — Latin America drone &amp; counter-drone monitor">
 <meta name="twitter:description" content="Nine analytical categories, navigated by country. Open-source intelligence, primary-source documents and expert interviews.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231a3244'/><circle cx='16' cy='16' r='5' fill='none' stroke='%23d4ff3a' stroke-width='2'/><circle cx='16' cy='16' r='10' fill='none' stroke='%23d4ff3a' stroke-width='1' opacity='.5'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%231a3244'/><rect x='2.5' y='2.5' width='27' height='27' rx='3' fill='none' stroke='%23d4ff3a' stroke-width='1.5'/><text x='16' y='21.5' text-anchor='middle' font-family='monospace' font-weight='700' font-size='14' fill='%23d4ff3a'>CS</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter+Tight:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -29,6 +29,21 @@ html,body{background:var(--bg);color:var(--ink);font-family:'Inter Tight',sans-s
 body{background:radial-gradient(ellipse at top left,rgba(212,255,58,.05),transparent 55%),var(--bg);min-height:100vh}
 .mono{font-family:'JetBrains Mono',monospace}
 a{color:inherit;text-decoration:none}
+/* brand, as it was on the published page: a bordered CS lettermark in the
+   accent, a Playfair wordmark and a mono strapline */
+.topbar{display:flex;align-items:center;gap:22px;padding:13px 26px;
+  border-bottom:1px solid var(--line);background:var(--bg-2)}
+.brand{display:flex;align-items:center;gap:13px}
+.brand-mark{width:36px;height:36px;flex:none;border:1px solid var(--accent);border-radius:3px;
+  display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-weight:700;
+  color:var(--accent);font-size:14px;letter-spacing:-.5px;background:rgba(212,255,58,.06)}
+.brand-txt{display:block}
+.brand-name{display:block;font-family:'Playfair Display',serif;font-weight:700;font-size:18px;letter-spacing:.5px}
+.brand-sub{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-dim);
+  text-transform:uppercase;letter-spacing:2px;margin-top:-1px}
+.brand-pub{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:9.5px;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);text-align:right;max-width:34ch;line-height:1.5}
+.brand:hover .brand-mark{background:var(--accent);color:#16241c}
 .banner{background:rgba(58,212,255,.08);border-bottom:1px solid rgba(58,212,255,.25);padding:9px 26px;
  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-3)}
 header{padding:30px 26px 26px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:36px;align-items:start}
@@ -60,8 +75,13 @@ h1 em{font-style:italic;color:var(--accent)}
 .scopebar .clr{display:none;font-size:11.5px;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:4px 10px;background:rgba(212,255,58,.07);cursor:pointer;font-weight:600}
 .scopebar .clr.on{display:inline-block}
 .navjump{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
-.navjump button{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-faint);background:none;border:1px solid var(--line);border-radius:3px;padding:3px 7px;cursor:pointer}
-.navjump button:hover{color:var(--accent);border-color:var(--accent)}
+.navjump button{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;color:var(--ink-faint);
+  background:none;border:1px solid var(--line);border-radius:3px;padding:3px 7px;cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s}
+.navjump button:hover{color:var(--h);border-color:var(--h)}
+/* the section you are reading, in that section's own colour */
+.navjump button.here{background:var(--h);border-color:var(--h);color:#12212c;font-weight:700}
+.navjump button.here:hover{color:#12212c}
 .stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(340px,.85fr);border-bottom:1px solid var(--line)}
 @media(max-width:900px){.stage{grid-template-columns:1fr}}
 .mapcol{padding:20px 26px 26px;border-right:1px solid var(--line)}
@@ -272,7 +292,12 @@ h1 em{font-style:italic;color:var(--accent)}
 @media(max-width:1100px){.reports{grid-template-columns:1fr}}
 /* ── narrow screens: nothing may push the page sideways ───────────────────── */
 @media(max-width:760px){
-  .banner,header,.reports,.scopebar,.dims,.feed{padding-left:16px;padding-right:16px}
+  .banner,header,.reports,.scopebar,.dims,.feed,.topbar{padding-left:16px;padding-right:16px}
+  .topbar{gap:12px;padding-top:11px;padding-bottom:11px}
+  .brand-pub{display:none}
+  .brand-mark{width:32px;height:32px;font-size:13px}
+  .brand-name{font-size:16px}
+  .brand-sub{font-size:8.5px;letter-spacing:1.4px}
   /* the map was a 293px drawing inside a 709px box — give the box the map's
      own proportions and nearly the whole viewport width */
   .mapcol{padding:14px 8px 20px;border-right:none;border-bottom:1px solid var(--line)}
@@ -289,13 +314,15 @@ h1 em{font-style:italic;color:var(--accent)}
   .feed{margin-left:16px;margin-right:16px}
   .secband,.secmain,.exp,.panel-body{padding-left:15px;padding-right:15px}
   .panel-body{padding-left:20px}
-  /* 142px of sticky bar was 17% of the screen and was covering the top of
-     whatever you scrolled to — including Mexico. Static on a phone. */
-  .scopebar{gap:8px;position:static;padding-top:11px;padding-bottom:11px}
-  .scopebar .toolbar{margin-left:0;flex-wrap:wrap;gap:7px;width:100%}
-  .scopebar #periodlab{display:none}
-  .navjump{display:none}
-  .dimsec,.feed{scroll-margin-top:10px}
+  /* The bar was 142px on a phone — three wrapped rows — so it could not be
+     sticky without covering the map. Everything except the period filter moves
+     into a menu, which gets it to one row and lets it stick again. */
+  .scopebar{gap:8px;padding:9px 16px;flex-wrap:nowrap}
+  .scopebar .toolbar,.scopebar .navjump,.scopebar #periodlab,.scopebar .crange{display:none}
+  .scopebar .mtools{display:flex}
+  .scopebar .lab{flex:none}
+  .scopeval{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+  .dimsec,.feed{scroll-margin-top:58px}
   .period{flex-wrap:wrap}
   .sharebtn{flex:1}
   .inc{grid-template-columns:1fr;gap:5px}
@@ -325,6 +352,52 @@ h1 em{font-style:italic;color:var(--accent)}
   border:1px solid var(--line);border-radius:3px;padding:3px 5px;color-scheme:dark}
 .crange .ar{color:var(--ink-faint);font-size:10px}
 .pnote{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent-3);letter-spacing:.04em}
+/* ── mobile toolbar: one row, so the bar can stay sticky ─────────────────── */
+.mtools{display:none;align-items:center;gap:7px;margin-left:auto}
+.mhere{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#12212c;
+  background:var(--h);border-radius:3px;padding:4px 7px;min-width:26px;text-align:center;
+  opacity:0;transition:opacity .2s}
+.mhere.on{opacity:1}
+.psel{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--bg-2);color:var(--ink);
+  border:1px solid var(--line);border-radius:3px;padding:5px 6px;max-width:132px}
+.psel.set{border-color:var(--accent-3);color:var(--accent-3)}
+.mnav{width:36px;height:32px;flex:none;display:flex;flex-direction:column;justify-content:center;
+  gap:4px;padding:0 8px;background:none;border:1px solid var(--line);border-radius:3px;cursor:pointer}
+.mnav span{display:block;height:1.6px;background:var(--ink-dim);border-radius:2px;transition:transform .2s,opacity .2s}
+.mnav[aria-expanded="true"]{border-color:var(--accent);background:rgba(212,255,58,.1)}
+.mnav[aria-expanded="true"] span:nth-child(1){transform:translateY(5.6px) rotate(45deg)}
+.mnav[aria-expanded="true"] span:nth-child(2){opacity:0}
+.mnav[aria-expanded="true"] span:nth-child(3){transform:translateY(-5.6px) rotate(-45deg)}
+.msheet{display:none;position:sticky;top:var(--barh,52px);z-index:39;
+  background:rgba(23,44,60,.985);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);box-shadow:0 14px 30px rgba(0,0,0,.45);
+  max-height:calc(100vh - var(--barh,52px));overflow-y:auto;padding:4px 16px 18px}
+.msheet.open{display:block}
+.msheet .grp{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--ink-faint);margin:16px 0 8px;
+  padding-bottom:5px;border-bottom:1px solid var(--line)}
+.msheet .row{display:flex;flex-wrap:wrap;gap:6px}
+.msheet .row.col{flex-direction:column;gap:0}
+.msheet button{font-family:'Inter Tight',sans-serif;font-size:13.5px;color:var(--ink);
+  background:none;border:1px solid var(--line);border-radius:4px;padding:9px 11px;
+  cursor:pointer;text-align:left}
+.msheet .row.col button{border:none;border-top:1px solid rgba(62,104,128,.4);border-radius:0;
+  display:flex;align-items:center;gap:10px;padding:11px 2px;width:100%}
+.msheet .row.col button:first-child{border-top:none}
+.msheet button .dot2{width:9px;height:9px;border-radius:2px;flex:none}
+.msheet button .mct{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10.5px;opacity:.7}
+.msheet button .n3{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);min-width:18px}
+.msheet button.on{background:var(--accent);color:#12212c;border-color:var(--accent);font-weight:600}
+.msheet button.on .n3{color:#12212c}
+.msheet button.wide{flex:1}
+.msheet .clr2{color:var(--alert);border-color:rgba(255,94,58,.55);background:rgba(255,94,58,.08);
+  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  width:100%;text-align:center;margin-top:16px;padding:11px}
+.msheet .dates{display:flex;align-items:center;gap:7px}
+.msheet .dates input{flex:1;font-family:'JetBrains Mono',monospace;font-size:11.5px;
+  background:var(--bg-2);color:var(--ink);border:1px solid var(--line);border-radius:3px;
+  padding:8px 6px;color-scheme:dark}
+.msheet .note2{font-size:11.5px;color:var(--ink-faint);line-height:1.5;margin-top:9px}
 .pnote b{color:var(--gap);font-weight:400}
 .changed .ch2{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .changed .n2{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent-3);letter-spacing:.1em}
@@ -388,6 +461,16 @@ footer{padding:22px 26px 40px;border-top:1px solid var(--line);color:var(--ink-f
 footer code{font-family:'JetBrains Mono',monospace;color:var(--ink-dim)}
 </style></head><body>
 
+<div class="topbar">
+  <a class="brand" href="/" aria-label="Contested Skies — home">
+    <span class="brand-mark">CS</span>
+    <span class="brand-txt">
+      <span class="brand-name">Contested Skies</span>
+      <span class="brand-sub">Latin America Drone Threat Monitor</span>
+    </span>
+  </a>
+  <span class="brand-pub">Jack D. Gordon Institute for Public Policy &middot; Florida International University</span>
+</div>
 <div class="banner">Open-source monitor · nine analytical categories built on Contested Skies I &amp; II · section text is AI-drafted from the cited sources and updated as new intelligence arrives · record through 2026-04-07</div>
 
 <header>
@@ -437,7 +520,18 @@ footer code{font-family:'JetBrains Mono',monospace;color:var(--ink-dim)}
     </span>
     <button class="sharebtn" id="sharebtn">Share this view</button>
   </span>
+  <span class="mtools">
+    <span class="mhere" id="mhere" aria-hidden="true"></span>
+    <select class="psel" id="psel" aria-label="Dated content period">
+      <option value="all">All time</option><option value="30">Last 30 days</option>
+      <option value="90">Last 90 days</option><option value="180">Last 6 months</option>
+      <option value="365">Last 12 months</option><option value="custom">Custom range…</option>
+    </select>
+    <button class="mnav" id="mnav" aria-expanded="false" aria-controls="msheet" aria-label="Menu">
+      <span></span><span></span><span></span></button>
+  </span>
 </div>
+<div class="msheet" id="msheet" role="dialog" aria-label="Navigation and filters"></div>
 
 <div class="stage">
   <div class="mapcol">
@@ -490,8 +584,143 @@ document.getElementById('hstats').innerHTML=HERO.map(h=>{const id=slug(h.label);
   return '<div class="hstat" id="stat-'+id+'"><div class="k">'+h.label+'</div>'
     +'<div class="v">'+h.value+(h.caveat?'<a class="star" href="#fn-'+id+'" data-jumpfn="'+id+'">*</a>':'')+'</div>'
     +'<div class="n">'+h.note+'</div></div>';}).join('');
-document.getElementById('navjump').innerHTML='<button data-godim="feed">00</button>'
-  +CATS.map(c=>'<button data-godim="'+c.key+'" title="'+c.label+'">'+c.n+'</button>').join('');
+const HUES={feed:'#ff5e3a'}; CATS.forEach(c=>HUES[c.key]=c.h);
+document.getElementById('navjump').innerHTML=
+  '<button data-godim="feed" style="--h:'+HUES.feed+'" title="Incident feed">00</button>'
+  +CATS.map(c=>'<button data-godim="'+c.key+'" style="--h:'+c.h+'" title="'+c.label+'">'+c.n+'</button>').join('');
+
+/* ── mobile menu ───────────────────────────────────────────
+   The phone bar carries only the period filter, where you are, and this menu.
+   Everything in here drives the same functions the desktop controls do — there
+   is no second copy of the state. */
+const msheet=document.getElementById('msheet'), mnav=document.getElementById('mnav'),
+      psel=document.getElementById('psel');
+
+function barH(){ return Math.round(document.querySelector('.scopebar').getBoundingClientRect().height); }
+function syncBarVar(){ document.documentElement.style.setProperty('--barh', barH()+'px'); }
+
+function renderSheet(){
+  const cc=ccOf(selected);
+  const countries=LIVEC.slice().sort((a,b)=>a.name.localeCompare(b.name));
+  const filtered=!!selected || PERIOD.mode!=='all';
+  msheet.innerHTML=
+    '<div class="grp">'+T('scope')+'</div>'
+    +'<div class="row col">'
+      +'<button data-mcc="" class="'+(selected?'':'on')+'"><span class="n3">◯</span>'+T('allLatam')+'</button>'
+      +countries.map(d=>'<button data-mcc="'+d.cc+'" class="'+(cc===d.cc?'on':'')+'">'
+        +'<span class="n3">'+d.cc+'</span>'+esc(d.name)
+        +'<span class="mct">'+d.narrated+'/'+NCAT+'</span></button>').join('')
+    +'</div>'
+    +'<div class="grp">Dated content</div>'
+    +'<div class="note2">'+(periodBounds()
+        ? periodNote().replace(/<[^>]+>/g,'')
+        : SPAN.n+' dated items · the full record, '+SPAN.first+' → '+SPAN.last)+'</div>'
+    +(PERIOD.mode==='custom'
+      ? '<div class="dates" style="margin-top:10px">'
+        +'<input type="date" id="mfrom" value="'+(PERIOD.from||'')+'">'
+        +'<span style="color:var(--ink-faint);font-size:11px">&rarr;</span>'
+        +'<input type="date" id="mto" value="'+(PERIOD.to||'')+'"></div>'
+      : '')
+    +'<div class="grp">Jump to section</div>'
+    +'<div class="row col">'
+      +'<button data-msec="feed"><span class="dot2" style="background:'+HUES.feed+'"></span>'
+        +'<span class="n3">00</span>'+T('incidentFeed')+'</button>'
+      +CATS.map(c=>'<button data-msec="'+c.key+'"><span class="dot2" style="background:'+c.h+'"></span>'
+        +'<span class="n3">'+c.n+'</span>'+catLabel(c)+'</button>').join('')
+    +'</div>'
+    +'<div class="grp">'+T('confidence').replace(/.*/,'Language')+'</div>'
+    +'<div class="row">'
+      +['en','es','pt'].map(l=>'<button class="wide '+(LANG===l?'on':'')+'" data-mlang="'+l+'">'
+        +l.toUpperCase()+'</button>').join('')
+    +'</div>'
+    +'<div class="grp">Share</div>'
+    +'<div class="row"><button class="wide" id="mshare">'+T('share')+'</button></div>'
+    +(filtered?'<button class="clr2" id="mclear">Clear all filters</button>':'');
+}
+
+function openSheet(open){
+  syncBarVar();
+  if(open) renderSheet();
+  msheet.classList.toggle('open',open);
+  mnav.setAttribute('aria-expanded',String(open));
+}
+mnav.addEventListener('click',()=>openSheet(!msheet.classList.contains('open')));
+
+// one delegated listener: the sheet is rebuilt every time it opens
+msheet.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.mcc!==undefined){
+    const id=b.dataset.mcc ? Object.keys(DATA).find(k=>DATA[k].cc===b.dataset.mcc && DATA[k].live) : null;
+    openSheet(false); select(id,false); return;
+  }
+  if(b.dataset.msec){ openSheet(false); setTimeout(()=>goTo(b.dataset.msec),60); return; }
+  if(b.dataset.mlang){ LANG=b.dataset.mlang; applyLang(); renderSheet(); return; }
+  if(b.id==='mshare'){ document.getElementById('sharebtn').click();
+    b.textContent=T('copied'); setTimeout(()=>{b.textContent=T('share')},1600); return; }
+  if(b.id==='mclear'){ PERIOD={mode:'all',from:null,to:null}; openSheet(false); setPeriod('all'); select(null,false); return; }
+});
+msheet.addEventListener('change',e=>{
+  if(e.target.id==='mfrom'||e.target.id==='mto'){
+    PERIOD.from=document.getElementById('mfrom').value||null;
+    PERIOD.to=document.getElementById('mto').value||null;
+    setPeriod('custom');
+  }
+});
+// tapping the page closes it; so does Escape
+document.addEventListener('click',e=>{
+  if(msheet.classList.contains('open') && !msheet.contains(e.target) && !mnav.contains(e.target)) openSheet(false);
+});
+addEventListener('keydown',e=>{ if(e.key==='Escape') openSheet(false) });
+
+psel.addEventListener('change',()=>{
+  if(psel.value==='custom'){ setPeriod('custom'); openSheet(true); }
+  else { PERIOD.from=PERIOD.to=null; setPeriod(psel.value); }
+});
+addEventListener('resize',syncBarVar);
+syncBarVar();
+
+/* ── scroll spy ────────────────────────────────────────────
+   The section you are reading lights up in the ribbon. The reading line is
+   just under the sticky bar, whose height changes as the bar wraps, so it is
+   measured rather than assumed. Sections are re-queried every tick because
+   renderDims() replaces them on each scope and language change. */
+(function spy(){
+  const bar=document.querySelector('.scopebar'), nav=document.getElementById('navjump');
+  const btns=[...nav.querySelectorAll('button[data-godim]')];
+  let raf=0, last=null;
+  function mark(){
+    raf=0;
+    const sticky=getComputedStyle(bar).position==='sticky';
+    const line=(sticky?bar.getBoundingClientRect().bottom:0)+12;
+    let here=null;
+    for(const b of btns){
+      const el=document.getElementById('dim-'+b.dataset.godim);
+      if(!el) continue;
+      const r=el.getBoundingClientRect();
+      if(r.top<=line && r.bottom>line+4) here=b.dataset.godim;   // the line is inside it
+      else if(r.top<=line) here=b.dataset.godim;                 // scrolled past its top
+    }
+    // above the first section, nothing is being read
+    const first=document.getElementById('dim-'+btns[0].dataset.godim);
+    if(first && first.getBoundingClientRect().top>line) here=null;
+    if(here===last) return;
+    last=here;
+    if(nav.offsetParent) btns.forEach(b=>b.classList.toggle('here',b.dataset.godim===here));
+    // the phone bar has no room for ten buttons, so it shows just the one
+    const chip=document.getElementById('mhere');
+    if(chip){
+      const n = here==='feed' ? '00' : (CATS.find(c=>c.key===here)||{}).n;
+      chip.classList.toggle('on',!!here);
+      if(here){ chip.textContent=n; chip.style.setProperty('--h',HUES[here]); }
+    }
+  }
+  const tick=()=>{ if(!raf) raf=requestAnimationFrame(mark) };
+  addEventListener('scroll',tick,{passive:true});
+  addEventListener('resize',tick);
+  document.addEventListener('click',e=>{ if(e.target.closest('.exp[data-panel]')) setTimeout(tick,0) });
+  window.spyTick=tick;
+  mark();
+})();
 
 /* ── language ──────────────────────────────────────────── */
 const EN = { sitrep:'SITREP // OPEN-SOURCE INTEL // LATAM DRONE MONITOR',
@@ -583,7 +812,10 @@ function setPeriod(mode){
   PERIOD.mode=mode;
   document.querySelectorAll('.period button').forEach(x=>x.classList.toggle('on',x.dataset.p===mode));
   document.getElementById('crange').classList.toggle('on',mode==='custom');
+  const ps=document.getElementById('psel');
+  if(ps){ ps.value=mode; ps.classList.toggle('set',mode!=='all'); }
   renderFeed(); renderDims(); renderPnote();
+  if(msheet && msheet.classList.contains('open')) renderSheet();
 }
 function renderPnote(){
   let el=document.getElementById('pnote');
@@ -936,8 +1168,9 @@ function applyScope(){
   sv.textContent=selected?DATA[selected].name:T('allLatam');
   sv.classList.toggle('scoped',!!selected);
   document.getElementById('scopeclear').classList.toggle('on',!!selected);
+  if(typeof msheet!=='undefined' && msheet.classList.contains('open')) renderSheet();
   if(SHOW_CHARTS) renderCharts();
-  renderFeed(); renderDims(); renderPnote(); writeURL();
+  renderFeed(); renderDims(); renderPnote(); writeURL(); if(window.spyTick) spyTick();
 }
 function select(id,scroll){
   selected=id;
